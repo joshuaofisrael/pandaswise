@@ -160,6 +160,35 @@ def ld(obj):
 def fmt_date(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
 
+# Loan and move rows on the zoo list carry data-loan, data-verified, and sometimes data-due.
+# A row is flagged when its check is older than this many days, or when data-due is today or earlier.
+LOAN_STALE_DAYS = 45
+
+def apply_loan_flags(page_html, today=None):
+    """Bake visible recheck flags into loan and move rows. The page script recomputes them in the browser."""
+    today = today or datetime.date.today()
+
+    def one(match):
+        row = match.group(0)
+        ver_m = re.search(r'data-verified="(\d{4}-\d{2}-\d{2})"', row)
+        due_m = re.search(r'data-due="(\d{4}-\d{2}-\d{2})"', row)
+        flags = []
+        if due_m and datetime.date.fromisoformat(due_m.group(1)) <= today:
+            flags.append("Dated window has passed. Confirm with the zoo before you travel.")
+        if ver_m and (today - datetime.date.fromisoformat(ver_m.group(1))).days > LOAN_STALE_DAYS:
+            flags.append("Recheck due. Last check is more than 45 days old.")
+        if not flags:
+            return row
+        if 'class="stale"' not in row:
+            row = re.sub(r"<tr\b", '<tr class="stale"', row, count=1)
+        badge = "".join(f'<span class="staleflag">{esc(text)}</span>' for text in flags)
+        idx = row.rfind("</td>")
+        if idx == -1:
+            return row
+        return row[:idx] + badge + row[idx:]
+
+    return re.sub(r'<tr\b[^>]*\bdata-loan="1"[^>]*>.*?</tr>', one, page_html, flags=re.S)
+
 def fmt_mla_date(d):
     return datetime.date.fromisoformat(d).strftime("%-d %b. %Y")
 
@@ -252,7 +281,6 @@ def render(p, pages):
     head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
             '<meta name="google-site-verification" content="SlAoHf98mQg1jLj8BBYeGs96y_9dN3978x2ziFQL58k" /><meta name="msvalidate.01" content="942EB99DB458637348E2ADBDEBDAA7AE" />',
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\',wait_for_update:500});(function(){var K=\'mtm-analytics-consent\',G=\'G-8CJ6WK99BK\',L=0;function load(){gtag(\'consent\',\'update\',{analytics_storage:\'granted\'});if(L)return;L=1;var s=document.createElement(\'script\');s.async=1;s.src=\'https://www.googletagmanager.com/gtag/js?id=\'+G;document.head.appendChild(s);gtag(\'js\',new Date());gtag(\'config\',G);}function deny(){gtag(\'consent\',\'update\',{analytics_storage:\'denied\'});window[\'ga-disable-\'+G]=true;document.cookie.split(\';\').forEach(function(c){var n=c.split(\'=\')[0].trim();if(n.indexOf(\'_ga\')===0){var d=location.hostname.replace(/^www\\./,\'\');[\'\',\'; domain=\'+d,\'; domain=.\'+d].forEach(function(x){document.cookie=n+\'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/\'+x;});}});}function set(v){try{localStorage.setItem(K,v)}catch(x){}var b=document.getElementById(\'mtm-consent\');if(b)b.remove();v===\'granted\'?load():deny();}function show(){if(document.getElementById(\'mtm-consent\'))return;var b=document.createElement(\'div\');b.id=\'mtm-consent\';b.setAttribute(\'role\',\'region\');b.setAttribute(\'aria-label\',\'Cookie consent\');b.style.cssText=\'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:12px 14px;background:#0b0b1a;color:#eee;border:2px solid #39ff14;border-radius:12px;box-shadow:0 0 14px #39ff14;font:15px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center\';var bs=\'padding:8px 14px;border:2px solid #39ff14;border-radius:8px;font-weight:700;cursor:pointer;\';b.innerHTML=\'<p style="margin:0;flex:1 1 240px">We use Google Analytics cookies to see how visitors use PandasWise. <a href="/privacy.html#analytics" style="color:#39ff14">Privacy</a></p><button type="button" class="acc" style="\'+bs+\'background:#39ff14;color:#000">Accept</button><button type="button" class="rej" style="\'+bs+\'background:transparent;color:#eee">Decline</button>\';b.querySelector(\'.acc\').onclick=function(){set(\'granted\')};b.querySelector(\'.rej\').onclick=function(){set(\'denied\')};document.body.appendChild(b);}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c===\'granted\')load();document.addEventListener(\'click\',function(e){var t=e.target.closest&&e.target.closest(\'[data-consent-open]\');if(t){e.preventDefault();show();}});document.addEventListener(\'DOMContentLoaded\',function(){var f=document.querySelector(\'footer\');if(f){var a=document.createElement(\'a\');a.href=\'#\';a.setAttribute(\'data-consent-open\',\'\');a.textContent=\'Cookie settings\';a.style.marginLeft=\'8px\';var w=document.createElement(\'p\');w.appendChild(a);f.appendChild(w);}if(c!==\'granted\'&&c!==\'denied\')show();});})();</script>',
-            '',
             '<meta name="viewport" content="width=device-width,initial-scale=1">']
     if slug == "index" and GSC_TOKEN:
         head.append(f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">')
@@ -352,6 +380,7 @@ def render(p, pages):
     mid_rels, end_rels = split_related(rels)
     if mid_rels and p["kind"] in ("pillar", "post", "page") and "<h2" in body:
         body = insert_mid(body, next_reads(mid_rels, pages, depth, R, "Read next"))
+    body = apply_loan_flags(body)
     out.append(body)
     if p.get("faq"):
         out.append('<section class="card faq" id="faq"><h2>' + esc(p.get("faq_title", "Frequently asked questions")) + "</h2>")
