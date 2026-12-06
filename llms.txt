@@ -15,7 +15,7 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 - [Panda glossary](https://pandaswise.com/glossary.html): Panda glossary: pseudo thumb, Ailuridae, delayed implantation, crepuscular and other giant and red panda terms, each explained in plain English.
 
 ## Tools
-- [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos and reserves with giant pandas and red pandas, country by country, each checked against the zoo's own official page on 12 October 2026.
+- [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos and reserves with giant pandas and red pandas. Each row links to an official page and shows the date we last checked it. Loan and move rows are flagged when that check is more than 45 days old.
 - [Panda games](https://pandaswise.com/games/): Free original panda games for kids and adults: catch bamboo with a hungry giant panda, or sort facts into giant or red panda. Every round ends with a fact.
 - [Bamboo Breakfast](https://pandaswise.com/games/bamboo-breakfast/): Bamboo Breakfast is a free giant panda game: catch falling bamboo for 30 seconds and learn sourced facts about how much bamboo pandas really eat.
 - [Which Panda Is It?](https://pandaswise.com/games/which-panda-is-it/): A free sorting game: read a fact and decide whether it describes the giant panda, the red panda, or both. Ten rounds, each with a sourced explanation.
