@@ -14,6 +14,13 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 - [Panda FAQ: myths vs facts](https://pandaswise.com/faq.html): Panda myths and facts answered with sources: are pandas lazy, bad at breeding, raccoons, endangered, dangerous or only in China? Clear, sourced answers.
 - [Panda glossary](https://pandaswise.com/glossary.html): Panda glossary: pseudo thumb, Ailuridae, delayed implantation, crepuscular and other giant and red panda terms, each explained in plain English.
 
+## Long guides
+- [Long panda guides](https://pandaswise.com/guides/): Long PandasWise explainers: how to read panda numbers, a year with a giant panda, a day with a red panda, and which study answers which question.
+- [A day with a red panda](https://pandaswise.com/guides/a-day-with-a-red-panda.html): How a red panda spends a day: dawn and dusk activity, bamboo leaves, climbing, a solitary home range, scent, and short dormancy in severe cold.
+- [A year with a giant panda](https://pandaswise.com/guides/a-year-with-a-giant-panda.html): How a giant panda's year is organised: bamboo feeding, rest, a short spring mating window, delayed implantation, cub care, and a winter without hibernation.
+- [How to read panda numbers](https://pandaswise.com/guides/how-to-read-panda-numbers.html): A reader guide to giant and red panda counts: wild totals, mature individuals, captive numbers, park totals, and why they must not be added together.
+- [Which study answers which question](https://pandaswise.com/guides/which-study-answers-which-question.html): How to match a panda question to the right evidence: national surveys, fecal DNA, cameras, GPS collars, energy studies, and genomes.
+
 ## Tools
 - [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos and reserves with giant pandas and red pandas, country by country, each checked against the zoo's own official page on 12 October 2026.
 - [Panda games](https://pandaswise.com/games/): Free original panda games for kids and adults: catch bamboo with a hungry giant panda, or sort facts into giant or red panda. Every round ends with a fact.
@@ -57,8 +64,8 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 - [Why do red pandas have such bushy tails?](https://pandaswise.com/blog/why-do-red-pandas-have-bushy-tails.html): Red pandas use their long, bushy tails for balance in trees and as warm coverings in cold mountain forests.
 
 ## Optional
-- [About PandasWise](https://pandaswise.com/about.html): Who runs PandasWise, what it covers, how pages are researched and sourced, how we keep the zoo list current, and how to report a correction.
-- [Editorial policy](https://pandaswise.com/editorial.html): How the PandasWise team chooses sources, dates pages, labels images, corrects mistakes, and keeps zoo facts tied to official pages.
+- [About PandasWise](https://pandaswise.com/about.html): What PandasWise is, who it is for, how panda facts are researched and sourced, and how readers can use the guides, zoo list, and blog.
+- [Editorial policy](https://pandaswise.com/editorial.html): How the PandasWise team chooses sources, reviews pages, dates updates, labels images, corrects mistakes, and states what the site does not claim.
 - [Contact PandasWise](https://pandaswise.com/contact.html): Contact the PandasWise team with corrections, zoo updates, questions or suggestions by email or through our simple contact form.
 - [Terms of use](https://pandaswise.com/terms.html): The terms for using PandasWise: general information only, no warranties, limitation of liability and Florida law.
 - [Privacy policy](https://pandaswise.com/privacy.html): How PandasWise handles personal data: only contact form and email messages, cookieless Cloudflare Web Analytics, Google advertising cookies and no other tracking cookies.

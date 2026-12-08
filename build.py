@@ -252,7 +252,6 @@ def render(p, pages):
     head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
             '<meta name="google-site-verification" content="SlAoHf98mQg1jLj8BBYeGs96y_9dN3978x2ziFQL58k" /><meta name="msvalidate.01" content="942EB99DB458637348E2ADBDEBDAA7AE" />',
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\',wait_for_update:500});(function(){var K=\'mtm-analytics-consent\',G=\'G-8CJ6WK99BK\',L=0;function load(){gtag(\'consent\',\'update\',{analytics_storage:\'granted\'});if(L)return;L=1;var s=document.createElement(\'script\');s.async=1;s.src=\'https://www.googletagmanager.com/gtag/js?id=\'+G;document.head.appendChild(s);gtag(\'js\',new Date());gtag(\'config\',G);}function deny(){gtag(\'consent\',\'update\',{analytics_storage:\'denied\'});window[\'ga-disable-\'+G]=true;document.cookie.split(\';\').forEach(function(c){var n=c.split(\'=\')[0].trim();if(n.indexOf(\'_ga\')===0){var d=location.hostname.replace(/^www\\./,\'\');[\'\',\'; domain=\'+d,\'; domain=.\'+d].forEach(function(x){document.cookie=n+\'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/\'+x;});}});}function set(v){try{localStorage.setItem(K,v)}catch(x){}var b=document.getElementById(\'mtm-consent\');if(b)b.remove();v===\'granted\'?load():deny();}function show(){if(document.getElementById(\'mtm-consent\'))return;var b=document.createElement(\'div\');b.id=\'mtm-consent\';b.setAttribute(\'role\',\'region\');b.setAttribute(\'aria-label\',\'Cookie consent\');b.style.cssText=\'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:12px 14px;background:#0b0b1a;color:#eee;border:2px solid #39ff14;border-radius:12px;box-shadow:0 0 14px #39ff14;font:15px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center\';var bs=\'padding:8px 14px;border:2px solid #39ff14;border-radius:8px;font-weight:700;cursor:pointer;\';b.innerHTML=\'<p style="margin:0;flex:1 1 240px">We use Google Analytics cookies to see how visitors use PandasWise. <a href="/privacy.html#analytics" style="color:#39ff14">Privacy</a></p><button type="button" class="acc" style="\'+bs+\'background:#39ff14;color:#000">Accept</button><button type="button" class="rej" style="\'+bs+\'background:transparent;color:#eee">Decline</button>\';b.querySelector(\'.acc\').onclick=function(){set(\'granted\')};b.querySelector(\'.rej\').onclick=function(){set(\'denied\')};document.body.appendChild(b);}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c===\'granted\')load();document.addEventListener(\'click\',function(e){var t=e.target.closest&&e.target.closest(\'[data-consent-open]\');if(t){e.preventDefault();show();}});document.addEventListener(\'DOMContentLoaded\',function(){var f=document.querySelector(\'footer\');if(f){var a=document.createElement(\'a\');a.href=\'#\';a.setAttribute(\'data-consent-open\',\'\');a.textContent=\'Cookie settings\';a.style.marginLeft=\'8px\';var w=document.createElement(\'p\');w.appendChild(a);f.appendChild(w);}if(c!==\'granted\'&&c!==\'denied\')show();});})();</script>',
-            '',
             '<meta name="viewport" content="width=device-width,initial-scale=1">']
     if slug == "index" and GSC_TOKEN:
         head.append(f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">')
@@ -280,6 +279,7 @@ def render(p, pages):
     if slug != "index":
         crumbs = [("Home", "index")]
         if slug.startswith("blog/") and slug != "blog/index": crumbs.append(("Blog", "blog/index"))
+        if slug.startswith("guides/") and slug != "guides/index": crumbs.append(("Guides", "guides/index"))
         crumbs.append((p["short"], slug))
         head.append(ld({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url_for(s)}
@@ -332,6 +332,14 @@ def render(p, pages):
             line = f'Published {pub} &middot; Last updated {mod} &middot; Last reviewed {rev}'
             team = f'<a href="{rel_href("editorial", depth)}">{SITE} team</a>'
             out.append(f'<p class="meta">{line} &middot; By the {team}</p>')
+            policy = rel_href("editorial", depth)
+            out.append(
+                '<aside class="card author-note"><h2>Author note</h2>'
+                f'<p>Written by the {team}. That name means the editors of this site, not a single field scientist. '
+                'PandasWise does not publish a personal biography, because no individual author is credited and we do not invent one. '
+                'The page is educational writing checked against the sources listed at the end. '
+                f'Sourcing, review, and corrections are explained in the <a href="{policy}">editorial policy</a>.</p></aside>'
+            )
     if p["kind"] == "blog_index":
         posts = sorted([q for q in pages.values() if q["kind"] == "post"],
                        key=lambda q: (q["published"], q["h1"]), reverse=True)
@@ -377,7 +385,8 @@ def render(p, pages):
                f' &middot; <a href="{rel_href("disclaimer", depth)}">Disclaimer</a> &middot; <a href="{rel_href("image-policy/index", depth)}">Image policy</a>'
                f' &middot; <a href="{rel_href("editorial", depth)}">Editorial policy</a>'
                f' &middot; <a href="{rel_href("contact", depth)}">Contact</a>'
-               f' &middot; <a href="{rel_href("about", depth)}">About</a> &middot; <a href="{rel_href("blog/index", depth)}">Blog</a></p>'
+               f' &middot; <a href="{rel_href("about", depth)}">About</a> &middot; <a href="{rel_href("blog/index", depth)}">Blog</a>'
+               f' &middot; <a href="{rel_href("guides/index", depth)}">Guides</a></p>'
                f'<p>{SITE}: original educational content about giant pandas and red pandas. All text is original. Real photos and AI generated images (always labelled) are credited on our <a href="{R}credits/">photo credits</a> page; see our <a href="{R}image-policy/">image policy</a> for how we use pictures.</p></footer>')
     if CF_BEACON_TOKEN:
         out.append("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -417,7 +426,7 @@ def build():
     open(os.path.join(ROOT, "404.html"), "w").write(nf)
     # sitemap
     idx = [p for p in pages.values() if not p.get("noindex")]
-    order = [s for s, _ in NAV] + ["about", "editorial", "contact", "terms", "privacy", "disclaimer"]
+    order = [s for s, _ in NAV] + ["guides/index", "about", "editorial", "contact", "terms", "privacy", "disclaimer"]
     idx.sort(key=lambda p: (order.index(p["slug"]) if p["slug"] in order else 100, p["slug"]))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in idx:
@@ -437,6 +446,7 @@ def build():
         if s not in pages: return None  # held by the legal gate
         return f"- [{pages[s].get('link_text', pages[s]['h1'])}]({url_for(s)}): {pages[s]['description']}"
     guides = ["giant-panda", "red-panda", "diet", "behavior", "habitat", "conservation", "giant-vs-red-panda", "faq", "glossary"]
+    long_guides = sorted(s for s in pages if s.startswith("guides/") and s != "guides/index")
     posts = sorted([p["slug"] for p in pages.values() if p["kind"] == "post"])
     w = url_for("where-to-see-pandas")
     L = [f"# {SITE}", "",
@@ -447,6 +457,7 @@ def build():
          "Content is general education written from cited sources (IUCN, WWF, Smithsonian's National Zoo, San Diego Zoo "
          "Wildlife Alliance, peer reviewed studies and official zoo announcements). Zoo details change; check with the zoo before visiting.",
          "", "## Guides"] + [item(s) for s in guides] + [
+         "", "## Long guides", item("guides/index")] + [item(s) for s in long_guides] + [
          "", "## Tools",
          item("where-to-see-pandas"),
          item("games/index"), item("games/bamboo-breakfast/index"), item("games/which-panda-is-it/index"), item("teachers/index"), item("researchers/index"),

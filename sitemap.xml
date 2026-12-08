@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pandaswise.com/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pandaswise.com/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://pandaswise.com/where-to-see-pandas.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://pandaswise.com/giant-panda.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://pandaswise.com/red-panda.html</loc><lastmod>2026-10-08</lastmod></url>
@@ -11,12 +11,13 @@
   <url><loc>https://pandaswise.com/giant-vs-red-panda.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://pandaswise.com/faq.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pandaswise.com/glossary.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://pandaswise.com/blog/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://pandaswise.com/games/</loc><lastmod>2026-10-11</lastmod></url>
-  <url><loc>https://pandaswise.com/teachers/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://pandaswise.com/about.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://pandaswise.com/editorial.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://pandaswise.com/contact.html</loc><lastmod>2026-10-08</lastmod></url>
+  <url><loc>https://pandaswise.com/blog/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/games/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/teachers/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/guides/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/about.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/editorial.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/contact.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://pandaswise.com/terms.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://pandaswise.com/privacy.html</loc><lastmod>2026-10-18</lastmod></url>
   <url><loc>https://pandaswise.com/disclaimer.html</loc><lastmod>2026-10-08</lastmod></url>
@@ -52,9 +53,13 @@
   <url><loc>https://pandaswise.com/blog/why-do-pandas-eat-bamboo-if-they-are-carnivores.html</loc><lastmod>2026-10-18</lastmod></url>
   <url><loc>https://pandaswise.com/blog/why-do-red-pandas-have-bushy-tails.html</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://pandaswise.com/credits/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://pandaswise.com/games/bamboo-breakfast/</loc><lastmod>2026-10-11</lastmod></url>
-  <url><loc>https://pandaswise.com/games/which-panda-is-it/</loc><lastmod>2026-10-11</lastmod></url>
-  <url><loc>https://pandaswise.com/image-policy/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://pandaswise.com/researchers/</loc><lastmod>2026-10-11</lastmod></url>
-  <url><loc>https://pandaswise.com/llms.txt</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pandaswise.com/games/bamboo-breakfast/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/games/which-panda-is-it/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/guides/a-day-with-a-red-panda.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/guides/a-year-with-a-giant-panda.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/guides/how-to-read-panda-numbers.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/guides/which-study-answers-which-question.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/image-policy/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/researchers/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pandaswise.com/llms.txt</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
