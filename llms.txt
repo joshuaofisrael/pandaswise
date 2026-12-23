@@ -16,6 +16,7 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 
 ## Tools
 - [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos and reserves with giant pandas and red pandas, country by country, each checked against the zoo's own official page on 12 October 2026.
+- [Live panda cams and red panda webcams](https://pandaswise.com/panda-cams/): Official giant panda and red panda cams, with zoo links, local time, published live hours in your time zone, and last-verified dates.
 - [Panda games](https://pandaswise.com/games/): Free original panda games for kids and adults: catch bamboo with a hungry giant panda, or sort facts into giant or red panda. Every round ends with a fact.
 - [Bamboo Breakfast](https://pandaswise.com/games/bamboo-breakfast/): Bamboo Breakfast is a free giant panda game: catch falling bamboo for 30 seconds and learn sourced facts about how much bamboo pandas really eat.
 - [Which Panda Is It?](https://pandaswise.com/games/which-panda-is-it/): A free sorting game: read a fact and decide whether it describes the giant panda, the red panda, or both. Ten rounds, each with a sourced explanation.
