@@ -23,7 +23,7 @@ BASE_PATH = re.sub(r"^https?://[^/]+", "", BASE_URL)  # "/pandaswise/" now, "/" 
 HOST = re.sub(r"^https?://([^/]+).*$", r"\1", BASE_URL)
 OG_IMAGE = BASE_URL + "og.png"
 
-NAV = [("index", "Home"), ("where-to-see-pandas", "Where to See Pandas"), ("giant-panda", "Giant Panda"),
+NAV = [("index", "Home"), ("where-to-see-pandas", "Where to See Pandas"), ("panda-cams/index", "Panda Cams"), ("giant-panda", "Giant Panda"),
        ("red-panda", "Red Panda"), ("diet", "Diet"), ("behavior", "Behavior"), ("habitat", "Habitat"),
        ("conservation", "Conservation"),
        ("giant-vs-red-panda", "Giant vs Red"), ("faq", "FAQ"), ("glossary", "Glossary"),
@@ -449,6 +449,7 @@ def build():
          "", "## Guides"] + [item(s) for s in guides] + [
          "", "## Tools",
          item("where-to-see-pandas"),
+         item("panda-cams/index"),
          item("games/index"), item("games/bamboo-breakfast/index"), item("games/which-panda-is-it/index"), item("teachers/index"), item("researchers/index"),
          f"  - Sections: [Giant pandas by country]({w}#outside-china), [Giant pandas in China]({w}#china), "
          f"[Red pandas by country]({w}#red-pandas), [Countries with no giant pandas now]({w}#none-now)",

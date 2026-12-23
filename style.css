@@ -85,3 +85,30 @@ article p,.post p,.prose p,main p{line-height:1.7;max-width:68ch}
 footer,.site-footer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .card img,article img,.post img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 @media (max-width:640px){main,.content{padding-left:12px;padding-right:12px}}
+/* Panda cams directory, 23 Dec 2026 */
+.cam-clockline{margin:1rem 0;color:var(--muted)}
+#favorites,#giant,#red,#journal,.cam-card{scroll-margin-top:10rem}
+.cam-list{display:grid;gap:1rem}
+.cam-card h3{margin:.1rem 0 .4rem}
+.cam-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.status-tag{display:inline-block;padding:.15rem .65rem;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.01em;text-transform:none}
+.status-scheduled-live{background:#d9f8c8;color:#1d4d12}
+.status-recorded{background:#efe6ff;color:#4a2178}
+.status-unknown{background:#f3efe6;color:#5a4a32}
+.cam-favs{list-style:none;margin:.4rem 0 0;padding:0}
+.cam-favs li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.35rem 0}
+.journal-sheet{border:1px dashed var(--line);border-radius:14px;padding:1rem 1.1rem;background:#fff}
+.journal-brand{font-family:Nunito,system-ui,sans-serif;font-weight:800;margin-top:0}
+.journal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem 1rem}
+.journal-sheet label{display:block;margin:.55rem 0 .2rem;font-weight:700}
+.journal-sheet input[type=text],.journal-sheet textarea{width:100%;padding:.55rem .7rem;border-radius:10px;border:1.5px solid #cbdcc0;font:inherit}
+.journal-checks{list-style:none;padding:0;margin:.3rem 0 0}
+.journal-checks label{font-weight:500}
+.journal-foot{color:var(--muted);font-size:.88rem}
+@media print{
+  header,footer,.crumbs,.menu,.no-print,.fav-btn,.jump,.cam-clockline,#favorites,.cam-list,.photo,.note,.lead,main>h1,main>p,main>h2,.next-reads,.sources,.contact-us,#faq,#mtm-consent{display:none!important}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .journal,.journal-sheet{border:0;padding:0;box-shadow:none}
+  .journal h2{display:block!important}
+}
