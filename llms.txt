@@ -6,21 +6,21 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 ## Guides
 - [Giant panda facts](https://pandaswise.com/giant-panda.html): Giant panda facts in one place: scientific name, size and weight, the pseudo thumb, how cubs grow, lifespan, wild population and IUCN status, with sources.
 - [Red panda facts](https://pandaswise.com/red-panda.html): Red panda facts: why it is not a bear or a raccoon, the two species debate, size, bamboo diet, life in the trees, cubs, lifespan and Endangered status.
-- [Panda diet: what pandas eat](https://pandaswise.com/diet.html): What giant pandas and red pandas eat, how much bamboo they need each day, why bamboo barely feeds them, what else they eat, and what zoos feed them.
+- [Panda diet: what pandas eat](https://pandaswise.com/diet.html): What giant and red pandas eat: daily bamboo amounts, fruit, grass, meat and zoo treats, and why bamboo barely feeds them.
 - [Panda behavior](https://pandaswise.com/behavior.html): How giant and red pandas behave: daily routine, sleep, solitary life, scent marking, vocal sounds, climbing, mating season and raising cubs.
 - [Panda habitat and range](https://pandaswise.com/habitat.html): Where giant pandas and red pandas live in the wild: mountain ranges, countries, elevations, forest types and the Giant Panda National Park.
 - [Panda conservation](https://pandaswise.com/conservation.html): Giant and red panda conservation explained: IUCN status history, latest population numbers, the main threats, what has worked and how to help.
-- [Giant panda vs red panda comparison](https://pandaswise.com/giant-vs-red-panda.html): Giant panda vs red panda compared side by side: family, size, weight, diet, range, behavior, cubs, lifespan and IUCN status, plus what they have in common.
+- [Giant panda vs red panda comparison](https://pandaswise.com/giant-vs-red-panda.html): The difference between a giant panda and a red panda: family, size, diet, range and status, plus the bamboo diet and false thumb they share.
 - [Panda FAQ: myths vs facts](https://pandaswise.com/faq.html): Panda myths and facts answered with sources: are pandas lazy, bad at breeding, raccoons, endangered, dangerous or only in China? Clear, sourced answers.
 - [Panda glossary](https://pandaswise.com/glossary.html): Panda glossary: pseudo thumb, Ailuridae, delayed implantation, crepuscular and other giant and red panda terms, each explained in plain English.
 
 ## Tools
-- [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos and reserves with giant pandas and red pandas, country by country, each checked against the zoo's own official page on 12 October 2026.
+- [Where to see pandas: verified zoo list](https://pandaswise.com/where-to-see-pandas.html): Zoos with giant pandas and red pandas, country by country. Rows checked on official zoo pages, with late 2026 arrivals and departures noted.
 - [Panda games](https://pandaswise.com/games/): Free original panda games for kids and adults: catch bamboo with a hungry giant panda, or sort facts into giant or red panda. Every round ends with a fact.
 - [Bamboo Breakfast](https://pandaswise.com/games/bamboo-breakfast/): Bamboo Breakfast is a free giant panda game: catch falling bamboo for 30 seconds and learn sourced facts about how much bamboo pandas really eat.
 - [Which Panda Is It?](https://pandaswise.com/games/which-panda-is-it/): A free sorting game: read a fact and decide whether it describes the giant panda, the red panda, or both. Ten rounds, each with a sourced explanation.
 - [Panda resources for teachers](https://pandaswise.com/teachers/): Free panda resources for teachers: lesson ideas by grade band linked to NGSS life science standards, a printable quiz with answers, vocabulary and games.
-- [For students and researchers](https://pandaswise.com/researchers/): Key peer reviewed papers behind PandasWise articles on giant and red pandas, with full citations and DOIs: energy, coat colour, species and bamboo.
+- [For students and researchers](https://pandaswise.com/researchers/): Peer reviewed giant and red panda papers used on PandasWise, grouped by question, with full citations and DOI links for students.
   - Sections: [Giant pandas by country](https://pandaswise.com/where-to-see-pandas.html#outside-china), [Giant pandas in China](https://pandaswise.com/where-to-see-pandas.html#china), [Red pandas by country](https://pandaswise.com/where-to-see-pandas.html#red-pandas), [Countries with no giant pandas now](https://pandaswise.com/where-to-see-pandas.html#none-now)
 
 ## Blog
@@ -57,7 +57,7 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 - [Why do red pandas have such bushy tails?](https://pandaswise.com/blog/why-do-red-pandas-have-bushy-tails.html): Red pandas use their long, bushy tails for balance in trees and as warm coverings in cold mountain forests.
 
 ## Optional
-- [About PandasWise](https://pandaswise.com/about.html): Who runs PandasWise, what it covers, how pages are researched and sourced, how we keep the zoo list current, and how to report a correction.
+- [About PandasWise](https://pandaswise.com/about.html): PandasWise is run by Joshua Israel Ventures LLC. What the site covers, how pages are sourced, how the zoo list is checked, and how to report a correction.
 - [Editorial policy](https://pandaswise.com/editorial.html): How the PandasWise team chooses sources, dates pages, labels images, corrects mistakes, and keeps zoo facts tied to official pages.
 - [Contact PandasWise](https://pandaswise.com/contact.html): Contact the PandasWise team with corrections, zoo updates, questions or suggestions by email or through our simple contact form.
 - [Terms of use](https://pandaswise.com/terms.html): The terms for using PandasWise: general information only, no warranties, limitation of liability and Florida law.
