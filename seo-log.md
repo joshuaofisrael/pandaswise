@@ -62,3 +62,8 @@ LLC Florida fix 14:3x BST: Terms governing law and venue now Florida; llms.txt u
 
 ## 2026-11-18 — Evergreen: Where do red pandas live?
 - Published /blog/where-do-red-pandas-live.html (sources checked 18 Nov 2026, each HTTP 200: Smithsonian National Zoo species page, Smithsonian National Zoo red panda facts, WWF UK, San Diego Zoo Wildlife Alliance animals page, San Diego Zoo Wildlife Alliance Library distribution fact sheet) with 1 reused AI image (ai-red-panda-dusk.webp, caption links /credits/#ai), blog index, homepage card, credits, sitemap, llms.txt via build.py.
+
+## 2026-12-31 — Rebrand: zoo entity lookups + question fact pages (PR only)
+- Pattern from top portfolio sites: narrow questions + one structured lookup page per entity. Expanded the 15-click `/where-to-see-pandas` hub into `/zoos/` with one page per verified zoo or reserve (location, names from the official source only, viewing tips, official link, last verified). Existing hub URL kept; table rows now link into zoo pages.
+- New evergreen Q pages: `/blog/how-much-do-pandas-weigh.html`, `/blog/how-big-are-pandas.html`, `/blog/how-many-giant-pandas-are-left.html` (Smithsonian, San Diego Zoo Wildlife Alliance, IUCN, Xinhua figures already used on pillars; no invented numbers).
+- Homepage hero and tiles now lead with where-to-see, zoo lookups and common questions. Analytics, ads and consent markup left unchanged. Build + legal gate pass; deploy deferred (PR only, Pages serves `main`).

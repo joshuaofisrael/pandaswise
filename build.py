@@ -279,7 +279,13 @@ def render(p, pages):
     crumbs = []
     if slug != "index":
         crumbs = [("Home", "index")]
-        if slug.startswith("blog/") and slug != "blog/index": crumbs.append(("Blog", "blog/index"))
+        if slug.startswith("blog/") and slug != "blog/index":
+            crumbs.append(("Blog", "blog/index"))
+        elif slug.startswith("zoos/") and slug != "zoos/index":
+            crumbs.append(("Where to see pandas", "where-to-see-pandas"))
+            crumbs.append(("Zoo pages", "zoos/index"))
+        elif slug == "zoos/index":
+            crumbs.append(("Where to see pandas", "where-to-see-pandas"))
         crumbs.append((p["short"], slug))
         head.append(ld({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url_for(s)}
@@ -300,6 +306,14 @@ def render(p, pages):
         if p.get("schema") == "LearningResource":
             page_ld["isAccessibleForFree"] = True
             page_ld["inLanguage"] = "en"
+        if p.get("schema") in ("TouristAttraction", "Place") and p.get("sources"):
+            # Official zoo link from the first cited source, when present.
+            page_ld["sameAs"] = p["sources"][0][1]
+        if slug.startswith("zoos/"):
+            if p.get("published"):
+                page_ld["datePublished"] = p["published"]
+            if p.get("modified"):
+                page_ld["dateModified"] = p["modified"]
         head.append(ld(page_ld))
     if p.get("faq"):
         head.append(ld({"@type": "FAQPage", "mainEntity": [
@@ -326,7 +340,7 @@ def render(p, pages):
         "if we do, we will update this policy before it goes live."))
     if p["kind"] in ("pillar", "post", "page", "blog_index"):
         out.append(f'<h1>{esc(p["h1"])}</h1>')
-        if p["kind"] in ("pillar", "post"):
+        if p["kind"] in ("pillar", "post") or (p["kind"] == "page" and p.get("published") and p.get("modified") and slug.startswith("zoos/")):
             pub = fmt_date(p["published"]); mod = fmt_date(p["modified"])
             rev = fmt_date(p.get("reviewed", p["modified"]))
             line = f'Published {pub} &middot; Last updated {mod} &middot; Last reviewed {rev}'
@@ -350,7 +364,7 @@ def render(p, pages):
             f'<p class="meta">{fmt_date(q["published"])}</p><p>{esc(q["description"])}</p></article>' for q in posts))
     rels = [s for s in (p.get("related") or []) if s in pages]
     mid_rels, end_rels = split_related(rels)
-    if mid_rels and p["kind"] in ("pillar", "post", "page") and "<h2" in body:
+    if mid_rels and p["kind"] in ("pillar", "post", "page") and "<h2" in body and not slug.startswith("zoos/"):
         body = insert_mid(body, next_reads(mid_rels, pages, depth, R, "Read next"))
     out.append(body)
     if p.get("faq"):
@@ -449,9 +463,14 @@ def build():
          "", "## Guides"] + [item(s) for s in guides] + [
          "", "## Tools",
          item("where-to-see-pandas"),
+         item("zoos/index"),
          item("games/index"), item("games/bamboo-breakfast/index"), item("games/which-panda-is-it/index"), item("teachers/index"), item("researchers/index"),
          f"  - Sections: [Giant pandas by country]({w}#outside-china), [Giant pandas in China]({w}#china), "
          f"[Red pandas by country]({w}#red-pandas), [Countries with no giant pandas now]({w}#none-now)",
+         "", "## Zoo lookup pages"] + [
+         item(s) for s in sorted(p["slug"] for p in pages.values()
+                                 if p["slug"].startswith("zoos/") and p["slug"] != "zoos/index")
+         ] + [
          "", "## Blog"] + [item(s) for s in posts] + [
          "", "## Optional", item("about"), item("editorial"), item("contact"), item("terms"), item("privacy"), item("disclaimer"), item("image-policy/index")]
     L = [x for x in L if x is not None]
