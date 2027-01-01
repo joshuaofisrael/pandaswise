@@ -1,0 +1,14 @@
+{
+  "name": "pandaswise-legal-gate-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "consent-test": "node legal-gate-tests/consent-test.mjs",
+    "a11y-scan": "node legal-gate-tests/a11y-scan.mjs",
+    "legal-pages": "node legal-gate-tests/legal-pages-check.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.66.1"
+  }
+}

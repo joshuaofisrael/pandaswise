@@ -59,8 +59,8 @@ Content is general education written from cited sources (IUCN, WWF, Smithsonian'
 ## Optional
 - [About PandasWise](https://pandaswise.com/about.html): Who runs PandasWise, what it covers, how pages are researched and sourced, how we keep the zoo list current, and how to report a correction.
 - [Editorial policy](https://pandaswise.com/editorial.html): How the PandasWise team chooses sources, dates pages, labels images, corrects mistakes, and keeps zoo facts tied to official pages.
-- [Contact PandasWise](https://pandaswise.com/contact.html): Contact the PandasWise team with corrections, zoo updates, questions or suggestions by email or through our simple contact form.
+- [Contact PandasWise](https://pandaswise.com/contact.html): Contact the PandasWise team with corrections, zoo updates, questions or suggestions by email or through our simple contact form. Adults only.
 - [Terms of use](https://pandaswise.com/terms.html): The terms for using PandasWise: general information only, no warranties, limitation of liability and Florida law.
-- [Privacy policy](https://pandaswise.com/privacy.html): How PandasWise handles personal data: only contact form and email messages, cookieless Cloudflare Web Analytics, Google advertising cookies and no other tracking cookies.
+- [Privacy policy](https://pandaswise.com/privacy.html): How PandasWise handles personal data under a privacy hold: no Google Analytics, no AdSense, no nonessential tracking, and no collection of child identifiers.
 - [Disclaimer](https://pandaswise.com/disclaimer.html): PandasWise disclaimer: how accurate our panda information is, why it is not professional advice, and our current lack of affiliate or advertising links.
 - [Image policy](https://pandaswise.com/image-policy/): How PandasWise uses pictures: real licensed photographs from Wikimedia Commons and labelled AI generated illustrations, and where the Source link under each image leads.

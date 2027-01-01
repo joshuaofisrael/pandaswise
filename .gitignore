@@ -6,3 +6,5 @@ daily-facts-log.md
 screens/
 monetization.md
 outreach-log.csv
+node_modules/
+package-lock.json

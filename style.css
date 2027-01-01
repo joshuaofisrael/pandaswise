@@ -31,6 +31,7 @@ dt{font-weight:700;color:var(--green-d);margin-top:.8rem}dd{margin-left:1rem}
 .next-main:hover .next-title{text-decoration:underline}
 .next-title{display:block;padding:.55rem .75rem .2rem;font-weight:700;color:var(--green-d);line-height:1.35}
 .next-credit{margin:0;padding:0 .75rem .65rem;font-size:.78rem;line-height:1.4}
+.next-credit a{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding:.2rem 0}
 .compare h2{font-size:1.15rem}
 .post-card h2{font-size:1.25rem;margin-bottom:.2rem}
 figure{margin:1rem 0}figcaption{font-size:.85rem;color:var(--muted)}svg.diagram{width:100%;height:auto;max-width:640px;display:block;margin:auto}

@@ -15,7 +15,16 @@ BASE_URL = "https://pandaswise.com/"   # <- the ONE line to change for a custom 
 SITE = "PandasWise"
 LEGAL = "Joshua Israel Ventures LLC"
 GSC_TOKEN = ""        # Google Search Console HTML tag token (content="...") once Joshua adds the property
-CF_BEACON_TOKEN = "5291cdd89aa34aebb1c001ba61b8a0e0"  # Cloudflare Web Analytics beacon token, once a site exists for this hostname
+# Measurement / beacon IDs are retained for a future compliant re-enable. Do not delete.
+GA4_MEASUREMENT_ID = "G-8CJ6WK99BK"
+CF_BEACON_TOKEN = "5291cdd89aa34aebb1c001ba61b8a0e0"  # Cloudflare Web Analytics beacon token
+# Animal-site COPPA / child-directed hold (legal-gate-2027-01): disable GA4, AdSense,
+# Cloudflare Web Analytics and any other nonessential tracking / personalized ads sitewide
+# until counsel-approved classification and compliant consent are in place.
+# Override with LEGAL_HOLD_NONESSENTIAL_TRACKING=0 to rebuild without the hold (do not deploy).
+LEGAL_HOLD_NONESSENTIAL_TRACKING = os.environ.get(
+    "LEGAL_HOLD_NONESSENTIAL_TRACKING", "true"
+).strip().lower() not in ("0", "false", "no", "off")
 CONTACT_EMAIL = "joshuaofisrael@gmail.com"  # FormSubmit endpoint owner (shared JI Ventures inbox)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INDEXNOW_KEY = open(os.path.join(ROOT, ".indexnow_key")).read().strip()
@@ -244,15 +253,69 @@ def insert_mid(body, block):
         i = idxs[0]
     return body[:i] + block + body[i:]
 
+
+def ga4_consent_script():
+    """Consent-gated GA4 loader. Not emitted while LEGAL_HOLD_NONESSENTIAL_TRACKING is on."""
+    G = GA4_MEASUREMENT_ID
+    return (
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+        "analytics_storage:'denied',wait_for_update:500});(function(){var K='mtm-analytics-consent',"
+        f"G='{G}',L=0;function load(){{gtag('consent','update',{{analytics_storage:'granted'}});"
+        "if(L)return;L=1;var s=document.createElement('script');s.async=1;"
+        "s.src='https://www.googletagmanager.com/gtag/js?id='+G;document.head.appendChild(s);"
+        "gtag('js',new Date());gtag('config',G,{send_page_view:true,"
+        "page_location:location.origin+location.pathname});}"
+        "function deny(){gtag('consent','update',{analytics_storage:'denied'});"
+        "window['ga-disable-'+G]=true;document.cookie.split(';').forEach(function(c){"
+        "var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){var d=location.hostname.replace(/^www\\./,'');"
+        "['','; domain='+d,'; domain=.'+d].forEach(function(x){"
+        "document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+x;});}})}"
+        "function set(v){try{localStorage.setItem(K,v)}catch(x){}var b=document.getElementById('mtm-consent');"
+        "if(b)b.remove();v==='granted'?load():deny();}"
+        "function show(){if(document.getElementById('mtm-consent'))return;var b=document.createElement('div');"
+        "b.id='mtm-consent';b.setAttribute('role','region');b.setAttribute('aria-label','Cookie consent');"
+        "b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;"
+        "margin:0 auto;padding:12px 14px;background:#0b0b1a;color:#eee;border:2px solid #39ff14;"
+        "border-radius:12px;box-shadow:0 0 14px #39ff14;font:15px/1.4 system-ui,sans-serif;"
+        "display:flex;flex-wrap:wrap;gap:8px;align-items:center';"
+        "var bs='padding:8px 14px;border:2px solid #39ff14;border-radius:8px;font-weight:700;cursor:pointer;';"
+        "b.innerHTML='<p style=\"margin:0;flex:1 1 240px\">We use Google Analytics cookies to see how visitors "
+        "use PandasWise. <a href=\"/privacy.html#analytics\" style=\"color:#39ff14\">Privacy</a></p>"
+        "<button type=\"button\" class=\"acc\" style=\"'+bs+'background:#39ff14;color:#000\">Accept</button>"
+        "<button type=\"button\" class=\"rej\" style=\"'+bs+'background:transparent;color:#eee\">Decline</button>';"
+        "b.querySelector('.acc').onclick=function(){set('granted')};"
+        "b.querySelector('.rej').onclick=function(){set('denied')};document.body.appendChild(b);}"
+        "var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c==='granted')load();"
+        "if(navigator.globalPrivacyControl){set('denied');}"
+        "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');"
+        "if(t){e.preventDefault();show();}});"
+        "document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('footer');"
+        "if(f){var a=document.createElement('a');a.href='#';a.setAttribute('data-consent-open','');"
+        "a.textContent='Cookie settings';a.style.marginLeft='8px';var w=document.createElement('p');"
+        "w.appendChild(a);f.appendChild(w);}if(c!=='granted'&&c!=='denied'&&!navigator.globalPrivacyControl)show();});"
+        "})();</script>"
+    )
+
+def tracking_hold_comment():
+    return (
+        f"<!-- LEGAL_HOLD_NONESSENTIAL_TRACKING: GA4 ({GA4_MEASUREMENT_ID}), AdSense and "
+        f"Cloudflare Web Analytics ({CF_BEACON_TOKEN}) IDs retained but not loaded. "
+        "No nonessential tracking or personalized ads while this hold is on. -->"
+    )
+
 def render(p, pages):
     slug, depth = p["slug"], p["slug"].count("/")
     R = "../" * depth
     canon = url_for(slug)
     title = p["title"]; desc = p["description"]
     head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
-            '<meta name="google-site-verification" content="SlAoHf98mQg1jLj8BBYeGs96y_9dN3978x2ziFQL58k" /><meta name="msvalidate.01" content="942EB99DB458637348E2ADBDEBDAA7AE" />',
-            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\',wait_for_update:500});(function(){var K=\'mtm-analytics-consent\',G=\'G-8CJ6WK99BK\',L=0;function load(){gtag(\'consent\',\'update\',{analytics_storage:\'granted\'});if(L)return;L=1;var s=document.createElement(\'script\');s.async=1;s.src=\'https://www.googletagmanager.com/gtag/js?id=\'+G;document.head.appendChild(s);gtag(\'js\',new Date());gtag(\'config\',G);}function deny(){gtag(\'consent\',\'update\',{analytics_storage:\'denied\'});window[\'ga-disable-\'+G]=true;document.cookie.split(\';\').forEach(function(c){var n=c.split(\'=\')[0].trim();if(n.indexOf(\'_ga\')===0){var d=location.hostname.replace(/^www\\./,\'\');[\'\',\'; domain=\'+d,\'; domain=.\'+d].forEach(function(x){document.cookie=n+\'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/\'+x;});}});}function set(v){try{localStorage.setItem(K,v)}catch(x){}var b=document.getElementById(\'mtm-consent\');if(b)b.remove();v===\'granted\'?load():deny();}function show(){if(document.getElementById(\'mtm-consent\'))return;var b=document.createElement(\'div\');b.id=\'mtm-consent\';b.setAttribute(\'role\',\'region\');b.setAttribute(\'aria-label\',\'Cookie consent\');b.style.cssText=\'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:12px 14px;background:#0b0b1a;color:#eee;border:2px solid #39ff14;border-radius:12px;box-shadow:0 0 14px #39ff14;font:15px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center\';var bs=\'padding:8px 14px;border:2px solid #39ff14;border-radius:8px;font-weight:700;cursor:pointer;\';b.innerHTML=\'<p style="margin:0;flex:1 1 240px">We use Google Analytics cookies to see how visitors use PandasWise. <a href="/privacy.html#analytics" style="color:#39ff14">Privacy</a></p><button type="button" class="acc" style="\'+bs+\'background:#39ff14;color:#000">Accept</button><button type="button" class="rej" style="\'+bs+\'background:transparent;color:#eee">Decline</button>\';b.querySelector(\'.acc\').onclick=function(){set(\'granted\')};b.querySelector(\'.rej\').onclick=function(){set(\'denied\')};document.body.appendChild(b);}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c===\'granted\')load();document.addEventListener(\'click\',function(e){var t=e.target.closest&&e.target.closest(\'[data-consent-open]\');if(t){e.preventDefault();show();}});document.addEventListener(\'DOMContentLoaded\',function(){var f=document.querySelector(\'footer\');if(f){var a=document.createElement(\'a\');a.href=\'#\';a.setAttribute(\'data-consent-open\',\'\');a.textContent=\'Cookie settings\';a.style.marginLeft=\'8px\';var w=document.createElement(\'p\');w.appendChild(a);f.appendChild(w);}if(c!==\'granted\'&&c!==\'denied\')show();});})();</script>',
-            '',
+            '<meta name="google-site-verification" content="SlAoHf98mQg1jLj8BBYeGs96y_9dN3978x2ziFQL58k" /><meta name="msvalidate.01" content="942EB99DB458637348E2ADBDEBDAA7AE" />']
+    if LEGAL_HOLD_NONESSENTIAL_TRACKING:
+        head.append(tracking_hold_comment())
+    else:
+        head.append(ga4_consent_script())
+    head += ['',
             '<meta name="viewport" content="width=device-width,initial-scale=1">']
     if slug == "index" and GSC_TOKEN:
         head.append(f'<meta name="google-site-verification" content="{esc(GSC_TOKEN)}">')
@@ -318,12 +381,22 @@ def render(p, pages):
             f'<a href="{rel_href(s, depth)}">{esc(n)}</a>' if i < len(crumbs) - 1 else f"<span>{esc(n)}</span>"
             for i, (n, s) in enumerate(crumbs)) + "</nav>")
     body = p["body"].replace("@/", R)
-    body = body.replace("{{ANALYTICS}}", (
-        "PandasWise uses cookieless Cloudflare Web Analytics to count page views. It does not use cookies or local storage and does not "
-        "collect personal data to track you across sites. It records anonymous information such as the page visited, "
-        "referrer, browser type and country.") if CF_BEACON_TOKEN else (
-        "PandasWise does not currently run any analytics. We may add Cloudflare Web Analytics, which does not use cookies; "
-        "if we do, we will update this policy before it goes live."))
+    if LEGAL_HOLD_NONESSENTIAL_TRACKING:
+        analytics_txt = (
+            "Nonessential analytics are disabled sitewide under a privacy hold "
+            "(LEGAL_HOLD_NONESSENTIAL_TRACKING). Google Analytics 4 and Cloudflare Web Analytics "
+            "scripts are not loaded. Measurement and beacon IDs remain in the build configuration "
+            "for a future compliant re-enable after classification review.")
+    elif CF_BEACON_TOKEN:
+        analytics_txt = (
+            "PandasWise uses cookieless Cloudflare Web Analytics to count page views. It does not use cookies or local storage and does not "
+            "collect personal data to track you across sites. It records anonymous information such as the page visited, "
+            "referrer, browser type and country.")
+    else:
+        analytics_txt = (
+            "PandasWise does not currently run any analytics. We may add Cloudflare Web Analytics, which does not use cookies; "
+            "if we do, we will update this policy before it goes live.")
+    body = body.replace("{{ANALYTICS}}", analytics_txt)
     if p["kind"] in ("pillar", "post", "page", "blog_index"):
         out.append(f'<h1>{esc(p["h1"])}</h1>')
         if p["kind"] in ("pillar", "post"):
@@ -379,9 +452,11 @@ def render(p, pages):
                f' &middot; <a href="{rel_href("contact", depth)}">Contact</a>'
                f' &middot; <a href="{rel_href("about", depth)}">About</a> &middot; <a href="{rel_href("blog/index", depth)}">Blog</a></p>'
                f'<p>{SITE}: original educational content about giant pandas and red pandas. All text is original. Real photos and AI generated images (always labelled) are credited on our <a href="{R}credits/">photo credits</a> page; see our <a href="{R}image-policy/">image policy</a> for how we use pictures.</p></footer>')
-    if CF_BEACON_TOKEN:
+    if CF_BEACON_TOKEN and not LEGAL_HOLD_NONESSENTIAL_TRACKING:
         out.append("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                    f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
+    elif CF_BEACON_TOKEN and LEGAL_HOLD_NONESSENTIAL_TRACKING:
+        out.append(f"<!-- Cloudflare Web Analytics held (token {CF_BEACON_TOKEN} retained, script not loaded) -->")
     out.append("</body></html>\n")
     return "\n".join(out)
 
