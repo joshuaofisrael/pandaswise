@@ -1,0 +1,401 @@
+{
+  "ran_at": "2027-01-01T02:37:42.664Z",
+  "note": "EEA-like uses de-DE + Europe/Berlin only; real geo-IP cannot be simulated.",
+  "live": [
+    {
+      "origin": "live",
+      "context": "US",
+      "path": "/",
+      "tracking_requests_before_interaction": [
+        "https://www.googletagmanager.com/gtag/js?id=G-8CJ6WK99BK",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za208zd9283855098xf1&_p=1798771062977&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1064064912.1798771063&frm=0&ngs=1&pscdl=denied&rcb=13&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385423~124411062~124896444~125040403~125040411&sid=1798771063&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=368"
+      ],
+      "tracking_requests_after_reject": [],
+      "tracking_requests_after_withdraw": [
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za200zd9283855098xf1&_p=1798771062977&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=821874239.1798771066&frm=0&ngs=1&pscdl=denied&rcb=13&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385423~124411062~124896444~125040403~125040411&sid=1798771066&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3588"
+      ],
+      "tracking_requests_after_accept": [],
+      "banner_present": true,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      },
+      "zero_nonessential_before_or_reject": false
+    },
+    {
+      "origin": "live",
+      "context": "EEA-like",
+      "path": "/",
+      "tracking_requests_before_interaction": [
+        "https://www.googletagmanager.com/gtag/js?id=G-8CJ6WK99BK",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za208zd9283855098xf1&_p=1798771070318&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1742328004.1798771070&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115938465~115938468~120213116~120385422~124411062~124896444~125040403~125040411&sid=1798771070&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=345"
+      ],
+      "tracking_requests_after_reject": [],
+      "tracking_requests_after_withdraw": [
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za200zd9283855098xf1&_p=1798771070318&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=1312453127.1798771074&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=2&tag_exp=115938465~115938468~120213116~120385422~124411062~124896444~125040403~125040411&sid=1798771073&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3569"
+      ],
+      "tracking_requests_after_accept": [],
+      "banner_present": true,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      },
+      "zero_nonessential_before_or_reject": false
+    },
+    {
+      "origin": "live",
+      "context": "US+GPC",
+      "path": "/",
+      "tracking_requests_before_interaction": [
+        "https://www.googletagmanager.com/gtag/js?id=G-8CJ6WK99BK",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za208zd9283855098xf1&_p=1798771077616&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=879396250.1798771078&frm=0&ngs=1&pscdl=denied&rcb=2&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&sid=1798771077&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=347",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=gtm.init&eid=4&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1ogtautoevents.1ogt1pdatav2.1ccdgafirst.1setproductsettings.1ccdgaregscope.1ccdemdownload.1ccdemform.1ccdemoutboundclick.1ccdempageview.1ccdemscroll.1ccdemsitesearch.1ccdemvideo.1ccdconversionmarking.1ccdautoredact.1ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=gtm.js&eid=5&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1gct&ti=2gct&z=0",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=gtag.config&eid=13&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&tr=1destga&ti=2destga&z=0",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=gtm.dom&eid=14&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&e=gtm.init&eid=4&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&tr=5ogtautoevents.5ogt1pdatav2.5ccdgafirst.5setproductsettings.5ccdgaregscope.5ccdemdownload.5ccdemform.5ccdemoutboundclick.5ccdempageview.5ccdemscroll.5ccdemsitesearch.5ccdemvideo.5ccdconversionmarking.5ccdautoredact.5ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0"
+      ],
+      "tracking_requests_after_reject": [],
+      "tracking_requests_after_withdraw": [
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-8CJ6WK99BK&gtm=45je6cg1v9283855098za200zd9283855098xf1&_p=1798771077616&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=1655790956.1798771081&frm=0&ngs=1&pscdl=denied&rcb=2&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&sid=1798771081&sct=1&seg=0&dl=https%3A%2F%2Fpandaswise.com%2F&dt=PandasWise%3A%20Giant%20%26%20Red%20Panda%20Facts%2C%20Diet%20%26%20Conservation&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3796",
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=*&eid=17&u=AgAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&z=0"
+      ],
+      "tracking_requests_after_accept": [
+        "https://www.googletagmanager.com/a?id=G-8CJ6WK99BK&v=3&t=t&pid=1775098064&gtm=45je6cg1v9283855098za200zd9283855098xf1&cv=1&rv=6cg1&tc=17&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&es=1&e=*&eid=19&u=AgAAAIADAAQAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&z=0"
+      ],
+      "banner_present": true,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": ".pandaswise.com"
+            },
+            {
+              "name": "_ga_8CJ6WK99BK",
+              "domain": ".pandaswise.com"
+            }
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      },
+      "zero_nonessential_before_or_reject": false
+    }
+  ],
+  "local_branch": [
+    {
+      "origin": "local-branch",
+      "context": "US",
+      "path": "/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch",
+      "context": "EEA-like",
+      "path": "/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch",
+      "context": "US+GPC",
+      "path": "/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    }
+  ],
+  "local_games": [
+    {
+      "origin": "local-branch-games",
+      "context": "US",
+      "path": "/games/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch-games",
+      "context": "EEA-like",
+      "path": "/games/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch-games",
+      "context": "US+GPC",
+      "path": "/games/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    }
+  ],
+  "local_teachers": [
+    {
+      "origin": "local-branch-teachers",
+      "context": "US",
+      "path": "/teachers/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch-teachers",
+      "context": "EEA-like",
+      "path": "/teachers/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    },
+    {
+      "origin": "local-branch-teachers",
+      "context": "US+GPC",
+      "path": "/teachers/",
+      "tracking_requests_before_interaction": [],
+      "tracking_requests_after_reject": null,
+      "tracking_requests_after_withdraw": null,
+      "tracking_requests_after_accept": null,
+      "banner_present": false,
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": null,
+        "afterWithdraw": null,
+        "afterAccept": null
+      },
+      "zero_nonessential_before_or_reject": true
+    }
+  ]
+}

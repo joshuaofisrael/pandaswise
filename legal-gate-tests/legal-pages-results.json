@@ -1,0 +1,121 @@
+{
+  "ran_at": "2027-01-01T02:37:41.089Z",
+  "inventory": [
+    {
+      "path": "/privacy.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": [
+        {
+          "phrase": "Joshua Israel Ventures LLC",
+          "found": true
+        },
+        {
+          "phrase": "child-directed",
+          "found": true
+        },
+        {
+          "phrase": "LEGAL_HOLD_NONESSENTIAL_TRACKING",
+          "found": true
+        },
+        {
+          "phrase": "Google Analytics 4",
+          "found": true
+        },
+        {
+          "phrase": "AdSense",
+          "found": true
+        },
+        {
+          "phrase": "do not knowingly collect personal information from children",
+          "found": true
+        }
+      ]
+    },
+    {
+      "path": "/terms.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": [
+        {
+          "phrase": "Joshua Israel Ventures LLC",
+          "found": true
+        },
+        {
+          "phrase": "Florida",
+          "found": true
+        }
+      ]
+    },
+    {
+      "path": "/disclaimer.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": [
+        {
+          "phrase": "Joshua Israel Ventures LLC",
+          "found": true
+        },
+        {
+          "phrase": "affiliate",
+          "found": true
+        }
+      ]
+    },
+    {
+      "path": "/contact.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": [
+        {
+          "phrase": "Adults, parents or guardians only",
+          "found": true
+        },
+        {
+          "phrase": "formsubmit.co",
+          "found": true
+        }
+      ]
+    },
+    {
+      "path": "/image-policy/",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": [
+        {
+          "phrase": "AI generated",
+          "found": true
+        },
+        {
+          "phrase": "zoo",
+          "found": true
+        },
+        {
+          "phrase": "Wikimedia Commons",
+          "found": true
+        }
+      ]
+    },
+    {
+      "path": "/editorial.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": []
+    },
+    {
+      "path": "/credits/",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": []
+    },
+    {
+      "path": "/about.html",
+      "exists": true,
+      "http_status": 200,
+      "phraseHits": []
+    }
+  ],
+  "broken_internal_links": [],
+  "ok": true,
+  "problems": []
+}

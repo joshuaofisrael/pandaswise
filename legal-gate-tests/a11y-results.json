@@ -1,0 +1,23 @@
+{
+  "ran_at": "2027-01-01T02:38:50.509Z",
+  "results": [
+    {
+      "url": "/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "url": "/games/",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "url": "/privacy.html",
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    }
+  ]
+}
